@@ -10,7 +10,7 @@
 **Never miss a free game again.**
 ClaimIt aggregates free game giveaways from Epic Games, Steam, itch.io and more — all in one clean mobile app.
 
-[⬇️ Download APK](#download) · [🐛 Report Bug](https://github.com/srinibuson/GameClaimApp/issues) · [✨ Request Feature](https://github.com/srinibuson/GameClaimApp/issues)
+[⬇️ Download APK](#download) · [🐛 Report Bug](https://github.com/CodeWith-Srini/Game_ClaimIT/issues) · [✨ Request Feature](https://github.com/CodeWith-Srini/Game_ClaimIT/issues)
 
 </div>
 
@@ -63,8 +63,8 @@ ClaimIt aggregates free game giveaways from Epic Games, Steam, itch.io and more 
 **1. Clone the repo**
 
 ```bash
-git clone https://github.com/srinibuson/GameClaimApp.git
-cd GameClaimApp
+git clone https://github.com/CodeWith-Srini/Game_ClaimIT.git
+cd Game_ClaimIT
 ```
 
 **2. Install dependencies**
@@ -92,7 +92,7 @@ flutter run
 
 > No Play Store yet — download the APK directly from GitHub Releases
 
-[![Download APK](https://img.shields.io/badge/Download-APK-brightgreen?style=for-the-badge&logo=android)](https://github.com/srinibuson/GameClaimApp/releases)
+[![Download APK](https://img.shields.io/badge/Download-APK-brightgreen?style=for-the-badge&logo=android)](https://github.com/CodeWith-Srini/Game_ClaimIT/releases)
 
 ---
 

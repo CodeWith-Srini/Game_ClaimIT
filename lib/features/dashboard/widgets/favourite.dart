@@ -55,18 +55,18 @@ class FavouritesScreen extends StatelessWidget {
         // Grid same as home
         return Container(
           padding: EdgeInsets.only(
-            // top: context.paddingHeight * 0.01,
+            // top: context.screenheight * 0.01,
             left: context.screenwidth * 0.03,
             right: context.screenwidth * 0.03,
           ),
           child: SizedBox(
-            height: context.paddingHeight,
+            height: context.screenheight,
             child: GridView.builder(
               physics: BouncingScrollPhysics(),
               itemCount: items.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                mainAxisSpacing: context.paddingHeight * 0.03,
+                mainAxisSpacing: context.screenheight * 0.03,
                 crossAxisSpacing: context.screenwidth * 0.02,
                 childAspectRatio: 1.1,
               ),
@@ -92,7 +92,7 @@ class FavouritesScreen extends StatelessWidget {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(10),
                           child: SizedBox(
-                            height: context.paddingHeight * 0.13,
+                            height: context.screenheight * 0.13,
                             child: Image.network(
                               lists['thumbnail'] ?? '',
                               fit: BoxFit.cover,
@@ -112,7 +112,7 @@ class FavouritesScreen extends StatelessWidget {
                             ),
                           ),
                         ),
-                        SizedBox(height: context.paddingHeight * 0.01),
+                        SizedBox(height: context.screenheight * 0.01),
                         SizedBox(
                           width: context.screenwidth * 0.5,
                           child: Text(

@@ -35,7 +35,7 @@ class _SplashScreenState extends State<SplashScreen> {
           Center(
             child: Lottie.asset(
               'Assets/loading.json',
-              height: context.paddingHeight * 0.15,
+              height: context.screenheight * 0.15,
             ),
           ),
           Text(

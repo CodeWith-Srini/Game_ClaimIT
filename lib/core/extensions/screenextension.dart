@@ -5,9 +5,9 @@ extension ScreenExtension on BuildContext {
 
   double get screenheight => MediaQuery.of(this).size.height;
 
-  EdgeInsets get padding => MediaQuery.of(this).padding;
+  // EdgeInsets get padding => MediaQuery.of(this).padding;
 
-  double get bodyHeight => screenheight - kToolbarHeight - padding.top;
+  // double get bodyHeight => screenheight - kToolbarHeight - padding.top;
 
-  double get paddingHeight => screenheight - padding.top;
+  // double get paddingHeight => screenheight - padding.top;
 }

@@ -24,7 +24,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             child: Container(
               padding: EdgeInsets.symmetric(
                 horizontal: context.screenwidth * 0.05,
-                vertical: context.paddingHeight * 0.02,
+                vertical: context.screenheight * 0.02,
               ),
               child: Form(
                 key: controller.formKey,
@@ -38,7 +38,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           GlassContainer.clearGlass(
                             padding: EdgeInsets.all(10),
                             width: context.screenwidth * 0.17,
-                            height: context.paddingHeight * 0.085,
+                            height: context.screenheight * 0.085,
 
                             borderRadius: BorderRadius.circular(40),
                             blur: 5,
@@ -47,7 +47,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             elevation: 10,
                             child: Image.asset('Assets/launcher_icon.png'),
                           ),
-                          SizedBox(height: context.paddingHeight * 0.02),
+                          SizedBox(height: context.screenheight * 0.02),
                           Text(
                             'Welcome back 😎',
                             style: TextStyle(
@@ -57,7 +57,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               letterSpacing: -0.5,
                             ),
                           ),
-                          SizedBox(height: context.paddingHeight * 0.01),
+                          SizedBox(height: context.screenheight * 0.01),
                           Text(
                             'Log in to Continue',
                             style: TextStyle(
@@ -69,10 +69,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                     ),
 
-                    SizedBox(height: context.paddingHeight * 0.05),
+                    SizedBox(height: context.screenheight * 0.05),
 
                     _buildLabel('Email'),
-                    SizedBox(height: context.paddingHeight * 0.02),
+                    SizedBox(height: context.screenheight * 0.02),
                     TextFormField(
                       controller: controller.mailregistercontroller,
                       keyboardType: TextInputType.emailAddress,
@@ -90,10 +90,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       },
                     ),
 
-                    SizedBox(height: context.paddingHeight * 0.035),
+                    SizedBox(height: context.screenheight * 0.035),
 
                     _buildLabel('Password'),
-                    SizedBox(height: context.paddingHeight * 0.02),
+                    SizedBox(height: context.screenheight * 0.02),
                     TextFormField(
                       controller: controller.passwordregistercontroller,
                       obscureText: controller.obscurePassword,
@@ -126,7 +126,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       },
                     ),
 
-                    SizedBox(height: context.paddingHeight * 0.02),
+                    SizedBox(height: context.screenheight * 0.02),
 
                     InkWell(
                       onTap: () {
@@ -135,7 +135,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         //     : controller.loginWithEmail(context);
                       },
                       child: GlassContainer.clearGlass(
-                        height: context.paddingHeight * 0.065,
+                        height: context.screenheight * 0.065,
                         width: context.screenwidth,
                         borderRadius: BorderRadius.circular(10),
                         blur: 5,
@@ -147,7 +147,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               controllerwatch.isLoading
                                   ? SizedBox(
                                     width: context.screenwidth * 0.06,
-                                    height: context.paddingHeight * 0.03,
+                                    height: context.screenheight * 0.03,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 3,
                                       color: Colors.white,

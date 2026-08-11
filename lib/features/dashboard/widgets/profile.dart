@@ -24,7 +24,7 @@ class _ProfilePageState extends State<ProfilePage> {
           padding: EdgeInsets.symmetric(horizontal: context.screenwidth * 0.04),
           child: Column(
             children: [
-              SizedBox(height: context.paddingHeight * 0.03),
+              SizedBox(height: context.screenheight * 0.03),
               Row(
                 children: [
                   Image.asset('Assets/profile.png', scale: 1.5),
@@ -42,7 +42,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ],
               ),
-              SizedBox(height: context.paddingHeight * 0.03),
+              SizedBox(height: context.screenheight * 0.03),
               InkWell(
                 onTap: () {
                   context.read<Dashboardcrtl>().openLink(
@@ -67,7 +67,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ],
                 ),
               ),
-              SizedBox(height: context.paddingHeight * 0.03),
+              SizedBox(height: context.screenheight * 0.03),
               Row(
                 children: [
                   ClipRRect(
@@ -93,7 +93,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   ),
                 ],
               ),
-              SizedBox(height: context.paddingHeight * 0.03),
+              SizedBox(height: context.screenheight * 0.03),
               InkWell(
                 onTap: () {
                   context.read<Dashboardcrtl>().alertdialog(context);

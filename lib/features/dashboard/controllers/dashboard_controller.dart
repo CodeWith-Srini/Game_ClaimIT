@@ -45,10 +45,10 @@ class Dashboardcrtl extends ChangeNotifier {
           ),
           content: SizedBox(
             width: context.screenwidth * 0.85,
-            height: context.paddingHeight * 0.2,
+            height: context.screenheight * 0.2,
             child: GlassContainer.clearGlass(
               padding: EdgeInsets.symmetric(
-                vertical: context.paddingHeight * 0.03,
+                vertical: context.screenheight * 0.03,
                 horizontal: context.screenwidth * 0.04,
               ),
               borderRadius: BorderRadius.circular(10),
@@ -69,7 +69,7 @@ class Dashboardcrtl extends ChangeNotifier {
                       fontSize: 20,
                     ),
                   ),
-                  SizedBox(height: context.paddingHeight * 0.01),
+                  SizedBox(height: context.screenheight * 0.01),
                   Text(
                     textAlign: TextAlign.center,
                     "Do you want to Logout",
@@ -79,7 +79,7 @@ class Dashboardcrtl extends ChangeNotifier {
                       fontSize: 16,
                     ),
                   ),
-                  SizedBox(height: context.paddingHeight * 0.02),
+                  SizedBox(height: context.screenheight * 0.02),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -88,7 +88,7 @@ class Dashboardcrtl extends ChangeNotifier {
                           Get.back();
                         },
                         child: Container(
-                          height: context.paddingHeight * 0.045,
+                          height: context.screenheight * 0.045,
                           width: context.screenwidth * 0.32,
                           decoration: BoxDecoration(
                             border: Border.all(color: Color(0xffDDE4EB)),
@@ -120,7 +120,7 @@ class Dashboardcrtl extends ChangeNotifier {
                           Get.offAllNamed(RouteNames.loginpage);
                         },
                         child: Container(
-                          height: context.paddingHeight * 0.045,
+                          height: context.screenheight * 0.045,
                           width: context.screenwidth * 0.32,
                           decoration: BoxDecoration(
                             color: Colors.redAccent,

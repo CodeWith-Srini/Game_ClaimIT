@@ -30,7 +30,7 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Container(
               padding: EdgeInsets.symmetric(
                 horizontal: context.screenwidth * 0.05,
-                vertical: context.paddingHeight * 0.02,
+                vertical: context.screenheight * 0.02,
               ),
               child: Form(
                 key: controller.formKey,
@@ -44,7 +44,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           GlassContainer.clearGlass(
                             padding: EdgeInsets.all(10),
                             width: context.screenwidth * 0.4,
-                            height: context.paddingHeight * 0.2,
+                            height: context.screenheight * 0.2,
 
                             borderRadius: BorderRadius.circular(100),
                             blur: 5,
@@ -54,7 +54,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             elevation: 10,
                             child: Image.asset('Assets/icon.png'),
                           ),
-                          SizedBox(height: context.paddingHeight * 0.02),
+                          SizedBox(height: context.screenheight * 0.02),
                           Text(
                             'Welcome back 😎',
                             style: TextStyle(
@@ -64,7 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               letterSpacing: -0.5,
                             ),
                           ),
-                          SizedBox(height: context.paddingHeight * 0.01),
+                          SizedBox(height: context.screenheight * 0.01),
                           Text(
                             'Log in to Continue',
                             style: TextStyle(
@@ -76,10 +76,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                     ),
 
-                    SizedBox(height: context.paddingHeight * 0.05),
+                    SizedBox(height: context.screenheight * 0.05),
 
                     _buildLabel('Email'),
-                    SizedBox(height: context.paddingHeight * 0.02),
+                    SizedBox(height: context.screenheight * 0.02),
                     TextFormField(
                       controller: controller.emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -97,10 +97,10 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
 
-                    SizedBox(height: context.paddingHeight * 0.035),
+                    SizedBox(height: context.screenheight * 0.035),
 
                     _buildLabel('Password'),
-                    SizedBox(height: context.paddingHeight * 0.02),
+                    SizedBox(height: context.screenheight * 0.02),
                     TextFormField(
                       controller: controller.passwordController,
                       obscureText: controller.obscurePassword,
@@ -133,14 +133,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                     ),
 
-                    SizedBox(height: context.paddingHeight * 0.02),
+                    SizedBox(height: context.screenheight * 0.02),
 
                     InkWell(
                       onTap: () {
                         controllerwatch.isLoading ? null : controller.login();
                       },
                       child: GlassContainer.clearGlass(
-                        height: context.paddingHeight * 0.065,
+                        height: context.screenheight * 0.065,
                         width: context.screenwidth,
                         borderRadius: BorderRadius.circular(10),
                         blur: 5,
@@ -152,7 +152,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               controllerwatch.isLoading
                                   ? SizedBox(
                                     width: context.screenwidth * 0.06,
-                                    height: context.paddingHeight * 0.03,
+                                    height: context.screenheight * 0.03,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 3,
                                       color: Colors.white,
@@ -169,7 +169,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: context.paddingHeight * 0.02),
+                    SizedBox(height: context.screenheight * 0.02),
 
                     Center(
                       child: RichText(

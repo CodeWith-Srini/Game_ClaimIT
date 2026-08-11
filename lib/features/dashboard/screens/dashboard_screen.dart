@@ -41,12 +41,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 width: context.screenwidth,
                 padding: EdgeInsets.symmetric(
                   horizontal: context.screenwidth * 0.05,
-                  vertical: context.paddingHeight * 0.01,
+                  vertical: context.screenheight * 0.01,
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(10),
                   child: GlassContainer.clearGlass(
-                    height: context.paddingHeight * 0.06,
+                    height: context.screenheight * 0.06,
                     // width: 260,
                     borderRadius: BorderRadius.circular(10),
                     blur: 5,
@@ -57,7 +57,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     child: Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: context.screenwidth * 0.05,
-                        vertical: context.paddingHeight * 0.015,
+                        vertical: context.screenheight * 0.015,
                       ),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),

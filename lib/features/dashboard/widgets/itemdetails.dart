@@ -36,7 +36,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
         ),
         title: SizedBox(
           // color: Colors.red,
-          height: context.paddingHeight * 0.025,
+          height: context.screenheight * 0.025,
           child: Marquee(
             text: widget.gameData!['title'],
 
@@ -65,7 +65,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
-                  height: context.paddingHeight * 0.25,
+                  height: context.screenheight * 0.25,
 
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(5),
@@ -76,13 +76,13 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                   ),
                 ),
 
-                SizedBox(height: context.paddingHeight * 0.03),
+                SizedBox(height: context.screenheight * 0.03),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     SizedBox(
                       width: context.screenwidth * 0.75,
-                      height: context.paddingHeight * 0.05,
+                      height: context.screenheight * 0.05,
 
                       child: GestureDetector(
                         onTap: () {
@@ -95,7 +95,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                           borderRadius: BorderRadius.circular(10),
 
                           child: GlassContainer.clearGlass(
-                            height: context.paddingHeight * 0.06,
+                            height: context.screenheight * 0.06,
 
                             borderRadius: BorderRadius.circular(10),
                             blur: 5,
@@ -127,12 +127,12 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                   ],
                 ),
 
-                SizedBox(height: context.paddingHeight * 0.02),
+                SizedBox(height: context.screenheight * 0.02),
 
                 ConstrainedBox(
                   // color: Colors.amberAccent,
                   constraints: BoxConstraints(
-                    maxHeight: context.paddingHeight * 0.15,
+                    maxHeight: context.screenheight * 0.15,
                   ),
 
                   child: Text(
@@ -147,7 +147,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                     ),
                   ),
                 ),
-                SizedBox(height: context.paddingHeight * 0.01),
+                SizedBox(height: context.screenheight * 0.01),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -162,7 +162,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                         ),
                       ),
                     ),
-                    SizedBox(height: context.paddingHeight * 0.005),
+                    SizedBox(height: context.screenheight * 0.005),
                     SizedBox(
                       // color: Colors.red,
                       width: context.screenwidth * 0.9,
@@ -178,7 +178,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                     ),
                   ],
                 ),
-                SizedBox(height: context.paddingHeight * 0.01),
+                SizedBox(height: context.screenheight * 0.01),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -193,7 +193,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                         ),
                       ),
                     ),
-                    SizedBox(height: context.paddingHeight * 0.005),
+                    SizedBox(height: context.screenheight * 0.005),
                     SizedBox(
                       // color: Colors.red,
                       width: context.screenwidth * 0.9,
@@ -211,7 +211,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                     ),
                   ],
                 ),
-                SizedBox(height: context.paddingHeight * 0.01),
+                SizedBox(height: context.screenheight * 0.01),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -226,14 +226,14 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                         ),
                       ),
                     ),
-                    SizedBox(height: context.paddingHeight * 0.005),
+                    SizedBox(height: context.screenheight * 0.005),
                     Row(
                       children: [
                         SizedBox(width: context.screenwidth * 0.03),
                         Container(
                           padding: EdgeInsets.symmetric(
                             horizontal: context.screenwidth * 0.03,
-                            vertical: context.paddingHeight * 0.005,
+                            vertical: context.screenheight * 0.005,
                           ),
                           decoration: BoxDecoration(
                             color: Colors.white.withOpacity(0.3),
@@ -253,7 +253,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                     ),
                   ],
                 ),
-                SizedBox(height: context.paddingHeight * 0.01),
+                SizedBox(height: context.screenheight * 0.01),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -268,7 +268,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                         ),
                       ),
                     ),
-                    SizedBox(height: context.paddingHeight * 0.005),
+                    SizedBox(height: context.screenheight * 0.005),
                     RichText(
                       text: TextSpan(
                         children: [
@@ -305,7 +305,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                   ],
                 ),
 
-                SizedBox(height: context.paddingHeight * 0.01),
+                SizedBox(height: context.screenheight * 0.01),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -320,7 +320,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                         ),
                       ),
                     ),
-                    SizedBox(height: context.paddingHeight * 0.005),
+                    SizedBox(height: context.screenheight * 0.005),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -356,7 +356,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                                 ],
                               ),
                             ),
-                            SizedBox(height: context.paddingHeight * 0.005),
+                            SizedBox(height: context.screenheight * 0.005),
                             SizedBox(
                               // color: Colors.red,
                               width: context.screenwidth * 0.3,
@@ -401,7 +401,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                                 fontFamily: GoogleFonts.exo2().fontFamily,
                               ),
                             ),
-                            SizedBox(height: context.paddingHeight * 0.005),
+                            SizedBox(height: context.screenheight * 0.005),
                             Text(
                               ' ${widget.gameData!['users']}',
 

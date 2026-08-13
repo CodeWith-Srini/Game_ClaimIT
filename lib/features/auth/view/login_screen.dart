@@ -47,7 +47,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                             borderRadius: BorderRadius.circular(100),
                             blur: 5,
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                             borderWidth: 0.5,
                             // borderColor: Colors.amber,
                             elevation: 10,
@@ -143,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: context.screenwidth,
                         borderRadius: BorderRadius.circular(10),
                         blur: 5,
-                        color: Colors.white.withOpacity(0.1),
+                        color: Colors.white.withValues(alpha: 0.1),
                         borderWidth: 0.5,
                         elevation: 10,
                         child: Center(

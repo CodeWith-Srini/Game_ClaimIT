@@ -100,10 +100,11 @@ class _ProfilePageState extends State<ProfilePage> {
               SizedBox(height: context.screenheight * 0.03),
               InkWell(
                 onTap: () async {
+                  final authViewModel = context.read<AuthViewModel>();
                   final shouldLogout = await AppAlert.confirmLogout(context);
 
                   if (shouldLogout == true) {
-                    await context.read<AuthViewModel>().logout();
+                    await authViewModel.logout();
 
                     Get.offAllNamed(RouteNames.loginpage);
                   }

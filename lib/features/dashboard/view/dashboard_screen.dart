@@ -54,7 +54,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     // width: 260,
                     borderRadius: BorderRadius.circular(10),
                     blur: 5,
-                    color: Colors.white.withOpacity(0.1),
+                    color: Colors.white.withValues(alpha: 0.1),
                     borderWidth: 0.5,
                     elevation: 10,
                     // filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
@@ -65,10 +65,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       ),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(10),
-                        color: Colors.white.withOpacity(0.08),
+                        color: Colors.white.withValues(alpha: 0.08),
 
                         border: Border.all(
-                          color: Colors.white.withOpacity(0.25),
+                          color: Colors.white.withValues(alpha: 0.25),
                           width: 1.2,
                         ),
                         boxShadow: const [

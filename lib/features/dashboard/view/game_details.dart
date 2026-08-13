@@ -99,12 +99,12 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                             borderRadius: BorderRadius.circular(10),
                             blur: 5,
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                             borderWidth: 0.5,
                             elevation: 10,
                             child: Container(
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
+                                color: Colors.white.withValues(alpha: 0.2),
                               ),
                               alignment: Alignment.center,
                               child: Text(
@@ -157,7 +157,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                         style: theme.textTheme.bodyMedium!.copyWith(
                           fontSize: 14,
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontFamily: GoogleFonts.exo2().fontFamily,
                         ),
                       ),
@@ -188,7 +188,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                         style: theme.textTheme.bodyMedium!.copyWith(
                           fontSize: 14,
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontFamily: GoogleFonts.exo2().fontFamily,
                         ),
                       ),
@@ -221,7 +221,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                         style: theme.textTheme.bodyMedium!.copyWith(
                           fontSize: 14,
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontFamily: GoogleFonts.exo2().fontFamily,
                         ),
                       ),
@@ -236,7 +236,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                             vertical: context.screenheight * 0.005,
                           ),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.3),
+                            color: Colors.white.withValues(alpha: 0.3),
                             borderRadius: BorderRadius.circular(5),
                           ),
                           child: Text(
@@ -263,7 +263,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                         style: theme.textTheme.bodyMedium!.copyWith(
                           fontSize: 14,
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontFamily: GoogleFonts.exo2().fontFamily,
                         ),
                       ),
@@ -315,7 +315,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                         style: theme.textTheme.bodyMedium!.copyWith(
                           fontSize: 14,
-                          color: Colors.white.withOpacity(0.5),
+                          color: Colors.white.withValues(alpha: 0.5),
                           fontFamily: GoogleFonts.exo2().fontFamily,
                         ),
                       ),
@@ -340,7 +340,9 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                                     style: theme.textTheme.bodyMedium!.copyWith(
                                       fontSize: 14,
-                                      color: Colors.white.withOpacity(0.5),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.5,
+                                      ),
                                       fontFamily: GoogleFonts.exo2().fontFamily,
                                     ),
                                   ),
@@ -349,7 +351,9 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                                     style: theme.textTheme.bodyMedium!.copyWith(
                                       fontSize: 14,
-                                      color: Colors.white.withOpacity(0.5),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.5,
+                                      ),
                                       fontFamily: GoogleFonts.exo2().fontFamily,
                                     ),
                                   ),
@@ -369,7 +373,9 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                                     style: theme.textTheme.bodyMedium!.copyWith(
                                       fontSize: 14,
-                                      color: Colors.white.withOpacity(0.5),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.5,
+                                      ),
                                       fontFamily: GoogleFonts.exo2().fontFamily,
                                     ),
                                   ),
@@ -378,7 +384,9 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                                     style: theme.textTheme.bodyMedium!.copyWith(
                                       fontSize: 14,
-                                      color: Colors.white.withOpacity(0.5),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.5,
+                                      ),
                                       fontFamily: GoogleFonts.exo2().fontFamily,
                                     ),
                                   ),

@@ -160,7 +160,7 @@ class FavouriteCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final worth = data.worth;
-    final hasWorth = worth != null && worth != 'N/A';
+    final hasWorth = worth != 'N/A';
 
     return GestureDetector(
       onTap: () {
@@ -185,7 +185,10 @@ class FavouriteCard extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withOpacity(0.85)],
+                  colors: [
+                    Colors.transparent,
+                    Colors.black.withValues(alpha: 0.85),
+                  ],
                 ),
               ),
             ),
@@ -227,7 +230,7 @@ class FavouriteCard extends StatelessWidget {
                       ),
                       margin: const EdgeInsets.only(bottom: 4),
                       decoration: BoxDecoration(
-                        color: Colors.green.withOpacity(0.8),
+                        color: Colors.green.withValues(alpha: 0.8),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(

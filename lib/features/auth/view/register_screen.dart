@@ -42,7 +42,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                             borderRadius: BorderRadius.circular(40),
                             blur: 5,
-                            color: Colors.white.withOpacity(0.1),
+                            color: Colors.white.withValues(alpha: 0.1),
                             borderWidth: 0.5,
                             elevation: 10,
                             child: Image.asset('Assets/launcher_icon.png'),
@@ -139,7 +139,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         width: context.screenwidth,
                         borderRadius: BorderRadius.circular(10),
                         blur: 5,
-                        color: Colors.white.withOpacity(0.1),
+                        color: Colors.white.withValues(alpha: 0.1),
                         borderWidth: 0.5,
                         elevation: 10,
                         child: Center(

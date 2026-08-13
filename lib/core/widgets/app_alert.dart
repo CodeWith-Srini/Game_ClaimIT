@@ -1,40 +1,12 @@
 import 'package:claimit_app/core/extensions/screenextension.dart';
-import 'package:claimit_app/core/routes/route_names.dart';
-import 'package:claimit_app/core/storage/shared_pref.dart';
-import 'package:claimit_app/features/dashboard/widgets/favourite.dart';
-import 'package:claimit_app/features/dashboard/widgets/itempage.dart';
-import 'package:claimit_app/features/dashboard/widgets/profile.dart';
-
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:glass_kit/glass_kit.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-class Dashboardcrtl extends ChangeNotifier {
-  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-
-  init() {
-    selectedindex = 0;
-  }
-
-  int selectedindex = 0;
-  List<Widget>? nav = [
-    ItemsPage(),
-    // Center(child: Text('Coming Soon', style: TextStyle(color: Colors.white))),
-    FavouritesScreen(),
-    ProfilePage(),
-  ];
-
-  bool liked = false;
-  likedPress() {
-    liked = !liked;
-    notifyListeners();
-  }
-
-  alertdialog(BuildContext context) {
+class AppAlert {
+  static Future<bool?> confirmLogout(BuildContext context) {
     final theme = Theme.of(context);
-    showDialog(
+    return showDialog<bool>(
       context: context,
       builder: (_) {
         return AlertDialog(
@@ -85,7 +57,7 @@ class Dashboardcrtl extends ChangeNotifier {
                     children: [
                       InkWell(
                         onTap: () {
-                          Get.back();
+                          Get.back(result: false);
                         },
                         child: Container(
                           height: context.screenheight * 0.045,
@@ -110,14 +82,7 @@ class Dashboardcrtl extends ChangeNotifier {
                       SizedBox(width: context.screenwidth * 0.02),
                       InkWell(
                         onTap: () async {
-                          Get.back();
-                          await FirebaseAuth.instance.signOut();
-                          await HelperFunction.clearMailSP();
-                          await HelperFunction.clearPasswordSP();
-                          await HelperFunction.clearIsLoggedInSP();
-
-                          notifyListeners();
-                          Get.offAllNamed(RouteNames.loginpage);
+                          Get.back(result: true);
                         },
                         child: Container(
                           height: context.screenheight * 0.045,
@@ -146,13 +111,5 @@ class Dashboardcrtl extends ChangeNotifier {
         );
       },
     );
-  }
-
-  Future<void> openLink(String url) async {
-    final uri = Uri.parse(url);
-
-    if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-      throw 'Could not launch $url';
-    }
   }
 }

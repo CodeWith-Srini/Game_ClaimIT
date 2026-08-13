@@ -1,9 +1,11 @@
 // widgets/like_button.dart
-import 'package:claimit_app/features/dashboard/services/firestore_service.dart';
+import 'package:claimit_app/features/dashboard/models/giveaway_model.dart';
+
+import 'package:claimit_app/features/dashboard/repository/supabase_repository.dart';
 import 'package:flutter/material.dart';
 
 class LikeButton extends StatefulWidget {
-  final Map<String, dynamic> gameData;
+  final GiveawayModel gameData;
   const LikeButton({required this.gameData, super.key});
 
   @override
@@ -11,7 +13,7 @@ class LikeButton extends StatefulWidget {
 }
 
 class _LikeButtonState extends State<LikeButton> {
-  final _service = FirestoreService();
+  final _service = SupabaseFavourite();
   bool _isLiked = false;
   bool _loading = true;
 
@@ -22,7 +24,7 @@ class _LikeButtonState extends State<LikeButton> {
   }
 
   Future<void> _checkLiked() async {
-    final liked = await _service.isLiked(widget.gameData['id']);
+    final liked = await _service.isFavourite(widget.gameData.id);
     if (mounted) {
       setState(() {
         _isLiked = liked;
@@ -35,7 +37,7 @@ class _LikeButtonState extends State<LikeButton> {
     // Optimistic update — instant UI response
     setState(() => _isLiked = !_isLiked);
 
-    final result = await _service.toggleLike(widget.gameData);
+    final result = await _service.addFavourite(game: widget.gameData);
 
     // Sync with actual result
     if (mounted) setState(() => _isLiked = result);

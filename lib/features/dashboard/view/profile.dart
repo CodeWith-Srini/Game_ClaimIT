@@ -1,8 +1,12 @@
 import 'package:claimit_app/core/constants/app_constants.dart';
-import 'package:claimit_app/core/constants/screen_sizes.dart';
+
 import 'package:claimit_app/core/extensions/screenextension.dart';
-import 'package:claimit_app/features/dashboard/controllers/dashboard_controller.dart';
+import 'package:claimit_app/core/routes/route_names.dart';
+import 'package:claimit_app/core/widgets/app_alert.dart';
+import 'package:claimit_app/features/auth/viewmodel/auth_viewmodel.dart';
+import 'package:claimit_app/features/dashboard/viewmodel/dashboard_viewmodel.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
@@ -45,7 +49,7 @@ class _ProfilePageState extends State<ProfilePage> {
               SizedBox(height: context.screenheight * 0.03),
               InkWell(
                 onTap: () {
-                  context.read<Dashboardcrtl>().openLink(
+                  context.read<DashboardViewModel>().openLink(
                     "https://github.com/srinibuson/GameClaimApp/releases",
                   );
                 },
@@ -95,8 +99,14 @@ class _ProfilePageState extends State<ProfilePage> {
               ),
               SizedBox(height: context.screenheight * 0.03),
               InkWell(
-                onTap: () {
-                  context.read<Dashboardcrtl>().alertdialog(context);
+                onTap: () async {
+                  final shouldLogout = await AppAlert.confirmLogout(context);
+
+                  if (shouldLogout == true) {
+                    await context.read<AuthViewModel>().logout();
+
+                    Get.offAllNamed(RouteNames.loginpage);
+                  }
                 },
                 child: Row(
                   children: [

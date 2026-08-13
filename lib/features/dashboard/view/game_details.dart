@@ -1,6 +1,6 @@
-import 'package:claimit_app/core/constants/screen_sizes.dart';
 import 'package:claimit_app/core/extensions/screenextension.dart';
-import 'package:claimit_app/features/dashboard/controllers/dashboard_controller.dart';
+import 'package:claimit_app/features/dashboard/models/giveaway_model.dart';
+import 'package:claimit_app/features/dashboard/viewmodel/dashboard_viewmodel.dart';
 import 'package:claimit_app/features/dashboard/widgets/liked.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,7 +13,7 @@ import 'package:provider/provider.dart';
 class ItemDetailsPage extends StatefulWidget {
   const ItemDetailsPage({super.key, this.gameData});
   // final int? index;
-  final Map<String, dynamic>? gameData;
+  final GiveawayModel? gameData;
   @override
   State<ItemDetailsPage> createState() => _ItemDetailsPageState();
 }
@@ -38,7 +38,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
           // color: Colors.red,
           height: context.screenheight * 0.025,
           child: Marquee(
-            text: widget.gameData!['title'],
+            text: widget.gameData!.title,
 
             style: theme.textTheme.bodyMedium!.copyWith(
               fontSize: 16,
@@ -70,7 +70,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(5),
                     child: Image.network(
-                      widget.gameData!['image'],
+                      widget.gameData!.image,
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -86,8 +86,8 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                       child: GestureDetector(
                         onTap: () {
-                          context.read<Dashboardcrtl>().openLink(
-                            widget.gameData!['open_giveaway'],
+                          context.read<DashboardViewModel>().openLink(
+                            widget.gameData!.openGiveawayUrl,
                           );
                         },
 
@@ -136,7 +136,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                   ),
 
                   child: Text(
-                    widget.gameData!['description'],
+                    widget.gameData!.description,
                     textAlign: TextAlign.justify,
                     maxLines: 6,
                     overflow: TextOverflow.ellipsis,
@@ -167,7 +167,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                       // color: Colors.red,
                       width: context.screenwidth * 0.9,
                       child: Text(
-                        '    ${widget.gameData!['platforms']}',
+                        '    ${widget.gameData!.platforms}',
 
                         style: theme.textTheme.bodyMedium!.copyWith(
                           fontSize: 14,
@@ -198,9 +198,9 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                       // color: Colors.red,
                       width: context.screenwidth * 0.9,
                       child: Text(
-                        widget.gameData!['end_date'].toLowerCase() == 'n/a'
+                        widget.gameData!.endDate.toLowerCase() == 'n/a'
                             ? '    Soon'
-                            : '    ${widget.gameData!['end_date']}',
+                            : '    ${widget.gameData!.endDate}',
 
                         style: theme.textTheme.bodyMedium!.copyWith(
                           fontSize: 14,
@@ -240,7 +240,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                             borderRadius: BorderRadius.circular(5),
                           ),
                           child: Text(
-                            widget.gameData!['type'],
+                            widget.gameData!.type,
 
                             style: theme.textTheme.bodyMedium!.copyWith(
                               fontSize: 14,
@@ -281,7 +281,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                             ),
                           ),
                           TextSpan(
-                            text: widget.gameData!['worth'],
+                            text: widget.gameData!.worth,
                             style: theme.textTheme.bodyMedium!.copyWith(
                               fontSize: 14,
                               color: Colors.white,
@@ -392,7 +392,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
 
                           children: [
                             Text(
-                              ' ${widget.gameData!['status']}',
+                              ' ${widget.gameData!.status}',
 
                               style: theme.textTheme.bodyMedium!.copyWith(
                                 fontSize: 14,
@@ -403,7 +403,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
                             ),
                             SizedBox(height: context.screenheight * 0.005),
                             Text(
-                              ' ${widget.gameData!['users']}',
+                              ' ${widget.gameData!.users}',
 
                               style: theme.textTheme.bodyMedium!.copyWith(
                                 fontSize: 14,

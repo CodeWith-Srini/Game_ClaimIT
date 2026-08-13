@@ -1,9 +1,10 @@
 import 'package:claimit_app/core/extensions/screenextension.dart';
-import 'package:claimit_app/features/dashboard/controllers/dashboard_controller.dart';
+import 'package:claimit_app/features/dashboard/viewmodel/dashboard_viewmodel.dart';
+import 'package:claimit_app/features/dashboard/widgets/favourite.dart';
+import 'package:claimit_app/features/dashboard/view/game_page.dart';
+import 'package:claimit_app/features/dashboard/view/profile.dart';
 import 'package:flutter/material.dart';
-
 import 'package:glass_kit/glass_kit.dart';
-
 import 'package:provider/provider.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -17,14 +18,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   void initState() {
     super.initState();
-    setState(() {
-      context.read<Dashboardcrtl>().init();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<DashboardViewModel>().init();
     });
   }
 
+  final List<Widget> pages = [ItemsPage(), FavouritesScreen(), ProfilePage()];
+
   @override
   Widget build(BuildContext context) {
-    final controller = context.watch<Dashboardcrtl>();
+    final controller = context.watch<DashboardViewModel>();
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {},
@@ -33,7 +37,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         backgroundColor: Colors.black,
         body: Stack(
           children: [
-            Positioned.fill(child: controller.nav![controller.selectedindex]),
+            Positioned.fill(child: pages[controller.selectedIndex]),
 
             Positioned(
               bottom: 0,
@@ -81,43 +85,37 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         children: [
                           InkWell(
                             onTap: () {
-                              setState(() {
-                                controller.selectedindex = 0;
-                              });
+                              controller.changeTab(0);
                             },
                             child: Image.asset(
                               'Assets/home.png',
                               color:
-                                  controller.selectedindex == 0
+                                  controller.selectedIndex == 0
                                       ? Colors.blueAccent
                                       : Colors.white,
                             ),
                           ),
                           InkWell(
                             onTap: () {
-                              setState(() {
-                                controller.selectedindex = 1;
-                              });
+                              controller.changeTab(1);
                             },
                             child: Image.asset(
                               'Assets/favorite.png',
                               color:
-                                  controller.selectedindex == 1
+                                  controller.selectedIndex == 1
                                       ? Colors.blueAccent
                                       : Colors.white,
                             ),
                           ),
                           InkWell(
                             onTap: () {
-                              setState(() {
-                                controller.selectedindex = 2;
-                              });
+                              controller.changeTab(2);
                             },
                             child: Image.asset(
                               // scale: 0.5,
                               'Assets/profile3.png',
                               color:
-                                  controller.selectedindex == 2
+                                  controller.selectedIndex == 2
                                       ? Colors.blueAccent
                                       : Colors.white,
                             ),

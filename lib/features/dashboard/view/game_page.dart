@@ -1,7 +1,7 @@
-import 'package:claimit_app/core/constants/screen_sizes.dart';
 import 'package:claimit_app/core/extensions/screenextension.dart';
-import 'package:claimit_app/features/auth/controllers/splash_controller.dart';
-import 'package:claimit_app/features/dashboard/widgets/itemdetails.dart';
+
+import 'package:claimit_app/features/dashboard/view/game_details.dart';
+import 'package:claimit_app/features/dashboard/viewmodel/dashboard_viewmodel.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -20,12 +20,12 @@ class _ItemsPageState extends State<ItemsPage> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((T) {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {});
   }
 
   @override
   Widget build(BuildContext context) {
-    final controller = context.read<SplashCtrl>();
+    final controller = context.read<DashboardViewModel>();
     final theme = Theme.of(context);
 
     return SafeArea(
@@ -52,7 +52,7 @@ class _ItemsPageState extends State<ItemsPage> {
               return InkWell(
                 onTap: () {
                   Get.to(
-                    () => ItemDetailsPage(gameData: lists.toMap()),
+                    () => ItemDetailsPage(gameData: lists),
                     transition: Transition.cupertino,
                     duration: Duration(seconds: 2),
                   );

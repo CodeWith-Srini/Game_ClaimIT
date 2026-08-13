@@ -1,34 +1,40 @@
 // screens/favourites_screen.dart
-import 'package:claimit_app/core/constants/screen_sizes.dart';
+
 import 'package:claimit_app/core/extensions/screenextension.dart';
-import 'package:claimit_app/features/dashboard/services/firestore_service.dart';
-import 'package:claimit_app/features/dashboard/widgets/itemdetails.dart';
+import 'package:claimit_app/features/dashboard/models/giveaway_model.dart';
+
+import 'package:claimit_app/features/dashboard/repository/supabase_repository.dart';
+import 'package:claimit_app/features/dashboard/view/game_details.dart';
+import 'package:claimit_app/features/dashboard/viewmodel/dashboard_viewmodel.dart';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
 
 class FavouritesScreen extends StatelessWidget {
-  final _service = FirestoreService();
+  const FavouritesScreen({super.key});
+  // final _service = SupabaseFavourite();
+  // final _service = FirestoreService();
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return StreamBuilder<List<Map<String, dynamic>>>(
-      stream: _service.likedItemsStream(),
-      builder: (context, snapshot) {
+    return Consumer<DashboardViewModel>(
+      // stream: _service.likedItemsStream(),
+      builder: (context, controller, child) {
         // Loading
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        }
+        // if (snapshot.connectionState == ConnectionState.waiting) {
+        //   return const Center(child: CircularProgressIndicator());
+        // }
 
-        // Error
-        if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
-        }
+        // // Error
+        // if (snapshot.hasError) {
+        //   return Center(child: Text('Error: ${snapshot.error}'));
+        // }
 
-        final items = snapshot.data ?? [];
+        final items = controller.favourites;
 
         // Empty state
         if (items.isEmpty) {
@@ -94,7 +100,7 @@ class FavouritesScreen extends StatelessWidget {
                           child: SizedBox(
                             height: context.screenheight * 0.13,
                             child: Image.network(
-                              lists['thumbnail'] ?? '',
+                              lists.thumbnail,
                               fit: BoxFit.cover,
                               loadingBuilder: (
                                 context,
@@ -116,7 +122,7 @@ class FavouritesScreen extends StatelessWidget {
                         SizedBox(
                           width: context.screenwidth * 0.5,
                           child: Text(
-                            lists['title'] ?? '',
+                            lists.title,
                             style: theme.textTheme.bodyMedium!.copyWith(
                               fontFamily: GoogleFonts.exo2().fontFamily,
                               fontWeight: FontWeight.w600,
@@ -141,18 +147,19 @@ class FavouritesScreen extends StatelessWidget {
 }
 
 class FavouriteCard extends StatelessWidget {
-  final Map<String, dynamic> data;
-  final _service = FirestoreService();
+  final GiveawayModel data;
+  final _service = SupabaseFavourite();
+  // final _service = FirestoreService();
 
   FavouriteCard({required this.data, super.key});
 
   void _unlike() {
-    _service.toggleLike(data); // StreamBuilder auto-updates UI
+    _service.addFavourite(game: data); // StreamBuilder auto-updates UI
   }
 
   @override
   Widget build(BuildContext context) {
-    final worth = data['worth'];
+    final worth = data.worth;
     final hasWorth = worth != null && worth != 'N/A';
 
     return GestureDetector(
@@ -167,7 +174,7 @@ class FavouriteCard extends StatelessWidget {
           children: [
             // Thumbnail
             Image.network(
-              data['thumbnail'] ?? '',
+              data.thumbnail,
               fit: BoxFit.cover,
               errorBuilder: (_, __, ___) => Container(color: Colors.grey[900]),
             ),
@@ -235,7 +242,7 @@ class FavouriteCard extends StatelessWidget {
 
                   // Title
                   Text(
-                    data['title'] ?? '',
+                    data.thumbnail,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -249,7 +256,7 @@ class FavouriteCard extends StatelessWidget {
 
                   // Platform
                   Text(
-                    data['platforms'] ?? '',
+                    data.platforms,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(color: Colors.white60, fontSize: 10),

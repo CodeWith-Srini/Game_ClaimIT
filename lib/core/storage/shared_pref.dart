@@ -4,6 +4,7 @@ class HelperFunction {
   static String mail = 'mail';
   static String password = 'password';
   static String isloggedin = 'isloggedin';
+  static String themeMode = 'themeMode';
 
   //Saving
   static Future<bool> setMailSP(String name) async {
@@ -19,6 +20,11 @@ class HelperFunction {
   static Future<bool> setIsLoggedIn(bool name) async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
     return await preferences.setBool(isloggedin, name);
+  }
+
+  static Future<bool> setThemeMode(String mode) async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    return await preferences.setString(themeMode, mode);
   }
 
   //Getting
@@ -37,6 +43,11 @@ class HelperFunction {
     return preferences.getBool(isloggedin);
   }
 
+  static Future<String?> getThemeMode() async {
+    SharedPreferences preference = await SharedPreferences.getInstance();
+    return preference.getString(themeMode);
+  }
+
   //Clear
   static Future<bool?> clearMailSP() async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
@@ -51,5 +62,10 @@ class HelperFunction {
   static Future<bool?> clearIsLoggedInSP() async {
     SharedPreferences preferences = await SharedPreferences.getInstance();
     return preferences.remove(isloggedin);
+  }
+
+  static Future<bool?> clearThemeMode() async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    return preferences.remove(themeMode);
   }
 }

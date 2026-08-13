@@ -1,5 +1,5 @@
 import 'package:claimit_app/core/extensions/screenextension.dart';
-import 'package:claimit_app/features/auth/controllers/splash_controller.dart';
+import 'package:claimit_app/features/auth/viewmodel/splash_viewmodel.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
@@ -16,10 +16,8 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((T) {
-      setState(() {
-        context.read<SplashCtrl>().init(context);
-      });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<SplashViewModel>().init(context);
     });
   }
 

@@ -1,13 +1,17 @@
 import 'dart:developer';
 
-import 'package:claimit_app/features/auth/data/auth_repository.dart';
+import 'package:claimit_app/core/routes/route_names.dart';
+import 'package:claimit_app/core/storage/shared_pref.dart';
+import 'package:claimit_app/features/auth/repository/auth_repository.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-class AuthController extends ChangeNotifier {
+class AuthViewModel extends ChangeNotifier {
   final AuthRepository repository;
 
-  AuthController(this.repository);
+  AuthViewModel(this.repository);
 
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
@@ -46,5 +50,14 @@ class AuthController extends ChangeNotifier {
       isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future<void> logout() async {
+    await FirebaseAuth.instance.signOut();
+    await HelperFunction.clearMailSP();
+    await HelperFunction.clearPasswordSP();
+    await HelperFunction.clearIsLoggedInSP();
+    notifyListeners();
+    Get.offAllNamed(RouteNames.loginpage);
   }
 }

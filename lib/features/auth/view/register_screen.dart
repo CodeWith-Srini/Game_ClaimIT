@@ -27,7 +27,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 vertical: context.screenheight * 0.02,
               ),
               child: Form(
-                key: controller.formKey,
+                key: controller.formKey2,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
 
@@ -45,11 +45,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                             color: Colors.white.withValues(alpha: 0.1),
                             borderWidth: 0.5,
                             elevation: 10,
-                            child: Image.asset('Assets/launcher_icon.png'),
+                            child: Image.asset('Assets/icon.png'),
                           ),
                           SizedBox(height: context.screenheight * 0.02),
                           Text(
-                            'Welcome back 😎',
+                            'Welcome 😎',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 24,
@@ -59,7 +59,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                           SizedBox(height: context.screenheight * 0.01),
                           Text(
-                            'Log in to Continue',
+                            'Register to Continue',
                             style: TextStyle(
                               color: Colors.grey[500],
                               fontSize: 14,
@@ -69,6 +69,26 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                     ),
 
+                    SizedBox(height: context.screenheight * 0.05),
+
+                    _buildLabel('UserName'),
+                    SizedBox(height: context.screenheight * 0.02),
+                    TextFormField(
+                      controller: controller.userregistercontroller,
+                      keyboardType: TextInputType.name,
+                      style: const TextStyle(color: Colors.white, fontSize: 15),
+                      decoration: _inputDecoration(
+                        hint: 'Jane Doe',
+                        prefixIcon: Icons.person_outline_rounded,
+                      ),
+                      validator: (val) {
+                        if (val == null || val.isEmpty) {
+                          return 'Enter your UserName';
+                        }
+
+                        return null;
+                      },
+                    ),
                     SizedBox(height: context.screenheight * 0.05),
 
                     _buildLabel('Email'),
@@ -130,9 +150,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                     InkWell(
                       onTap: () {
-                        // controllerwatch.isLoading
-                        //     ? null
-                        //     : controller.loginWithEmail(context);
+                        controllerwatch.isLoading
+                            ? null
+                            : controller.registerUser();
                       },
                       child: GlassContainer.clearGlass(
                         height: context.screenheight * 0.065,

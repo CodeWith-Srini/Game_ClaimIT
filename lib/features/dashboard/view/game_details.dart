@@ -9,10 +9,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:marquee/marquee.dart';
 import 'package:provider/provider.dart';
 
-// ignore: must_be_immutable
 class ItemDetailsPage extends StatefulWidget {
   const ItemDetailsPage({super.key, this.gameData});
-  // final int? index;
+
   final GiveawayModel? gameData;
   @override
   State<ItemDetailsPage> createState() => _ItemDetailsPageState();
@@ -22,7 +21,7 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // final list = context.watch<SplashCtrl>().itemlist[widget.index!];
+
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
@@ -35,7 +34,6 @@ class _ItemDetailsPageState extends State<ItemDetailsPage> {
           child: Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white),
         ),
         title: SizedBox(
-          // color: Colors.red,
           height: context.screenheight * 0.025,
           child: Marquee(
             text: widget.gameData!.title,

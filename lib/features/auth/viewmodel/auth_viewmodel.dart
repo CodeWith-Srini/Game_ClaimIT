@@ -15,9 +15,11 @@ class AuthViewModel extends ChangeNotifier {
 
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  final userregistercontroller = TextEditingController();
   final mailregistercontroller = TextEditingController();
   final passwordregistercontroller = TextEditingController();
   final formKey = GlobalKey<FormState>();
+  final formKey2 = GlobalKey<FormState>();
   bool isLoading = false;
   bool obscurePassword = true;
   bool isLoadingReg = false;
@@ -32,17 +34,14 @@ class AuthViewModel extends ChangeNotifier {
     super.dispose();
   }
 
-  Future<void> login() async {
+  Future<void> login(String email, String password) async {
     if (!formKey.currentState!.validate()) return;
 
     isLoading = true;
     notifyListeners();
 
     try {
-      await repository.login(
-        emailController.text.trim(),
-        passwordController.text.trim(),
-      );
+      await repository.login(email, password);
     } on AuthException catch (e) {
       log(e.message);
       // rethrow;
@@ -50,6 +49,22 @@ class AuthViewModel extends ChangeNotifier {
       isLoading = false;
       notifyListeners();
     }
+  }
+
+  Future<void> registerUser() async {
+    if (!formKey2.currentState!.validate()) return;
+
+    isLoading = true;
+    notifyListeners();
+
+    await repository.insertUser(
+      userregistercontroller.text.trim(),
+      emailController.text.trim(),
+      passwordController.text.trim(),
+    );
+
+    isLoading = false;
+    notifyListeners();
   }
 
   Future<void> logout() async {

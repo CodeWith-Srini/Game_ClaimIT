@@ -136,7 +136,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
                     InkWell(
                       onTap: () {
-                        controllerwatch.isLoading ? null : controller.login();
+                        controllerwatch.isLoading
+                            ? null
+                            : controller.login(
+                              controller.emailController.text.trim(),
+                              controller.passwordController.text.trim(),
+                            );
                       },
                       child: GlassContainer.clearGlass(
                         height: context.screenheight * 0.065,

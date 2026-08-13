@@ -114,18 +114,42 @@ Returns active giveaways with title, thumbnail, worth, end date, platform, and c
 
 ```
 lib/
-├── Controller/          # Business logic (ChangeNotifier)
-│   ├── loginController.dart
-│   └── dashboardCtrl.dart
-├── Screens/             # UI screens
-│   ├── splash_screen.dart
-│   ├── login_screen.dart
-│   └── dashboard/
-├── Services/            # Firebase & API services
-│   └── firestore_service.dart
-├── Models/              # Data models
-│   └── giveaway.dart
-├── Constant/            # Routes, theme, helpers
+├── core/
+│   ├── constants/
+│   │   └── app_constants.dart
+│   ├── extensions/
+│   ├── routes/
+│   │   ├── route_names.dart
+│   │   └── app_routes.dart
+│   ├── services/
+│   │   └── firestore_service.dart
+│   ├── storage/
+│   ├── theme/
+│   │   └── app_theme.dart
+│   ├── utils/
+│   └── widgets/
+│
+├── features/
+│   ├── auth/
+│   │   ├── repository/
+│   │   │   └── auth_repository.dart
+│   │   ├── view/
+│   │   │   ├── splash_screen.dart
+│   │   │   └── login_screen.dart
+│   │   └── viewmodel/
+│   │       └── auth_viewmodel.dart
+│   │
+│   ├── dashboard/
+│   │   ├── models/
+│   │   │   └── giveaway_model.dart
+│   │   ├── repository/
+│   │   │   └── dashboard_repository.dart
+│   │   ├── view/
+│   │   │   └── dashboard_screen.dart
+│   │   ├── viewmodel/
+│   │   │   └── dashboard_viewmodel.dart
+│   │   └── widgets/
+│
 └── main.dart
 ```
 

@@ -50,7 +50,6 @@ class MyApp extends StatelessWidget {
               );
             },
             debugShowCheckedModeBanner: false,
-            // theme: themcon.themename,
             home: const SplashScreen(),
             getPages: Routes.allRoute,
           );

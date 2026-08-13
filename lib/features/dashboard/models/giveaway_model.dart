@@ -98,13 +98,16 @@ class GiveawayModel {
       'thumbnail': thumbnail,
       'image': image,
       'description': description,
+      'instructions': instructions,
       'platforms': platforms,
+      'published_date': publishedDate,
       'end_date': endDate,
       'type': type,
       'worth': worth,
       'status': status,
       'users': users,
-      'open_giveaway': openGiveawayUrl,
+      'open_giveaway_url': openGiveawayUrl,
+      'gamerpower_url': gamerpowerUrl,
     };
   }
 }

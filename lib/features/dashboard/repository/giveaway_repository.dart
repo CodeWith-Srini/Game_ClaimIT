@@ -13,6 +13,7 @@ class GiveawayAPI {
       baseUrl: 'https://www.gamerpower.com/api',
       connectTimeout: Duration(seconds: 20),
       receiveTimeout: Duration(seconds: 20),
+      headers: {'Content-Type': 'application/json'},
     ),
   );
 

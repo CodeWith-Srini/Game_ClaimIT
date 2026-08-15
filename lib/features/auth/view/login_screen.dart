@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:claimit_app/core/extensions/screenextension.dart';
 import 'package:claimit_app/core/routes/route_names.dart';
 import 'package:claimit_app/features/auth/viewmodel/auth_viewmodel.dart';
@@ -19,6 +20,7 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
+    log('Login Screen Rebuilt');
     final controller = context.read<AuthViewModel>();
     final controllerwatch = context.watch<AuthViewModel>();
     return Scaffold(
@@ -40,21 +42,28 @@ class _LoginScreenState extends State<LoginScreen> {
                     Center(
                       child: Column(
                         children: [
-                          GlassContainer.clearGlass(
-                            padding: EdgeInsets.all(10),
-                            width: context.screenwidth * 0.4,
-                            height: context.screenheight * 0.2,
+                          RepaintBoundary(
+                            child: GlassContainer.clearGlass(
+                              padding: EdgeInsets.all(10),
+                              width: context.screenwidth * 0.4,
+                              height: context.screenheight * 0.2,
 
-                            borderRadius: BorderRadius.circular(100),
-                            blur: 5,
-                            color: Colors.white.withValues(alpha: 0.1),
-                            borderWidth: 0.5,
-                            // borderColor: Colors.amber,
-                            elevation: 10,
-                            child: Image.asset('Assets/icon.png'),
+                              borderRadius: BorderRadius.circular(100),
+                              blur: 5,
+                              color: Colors.white.withValues(alpha: 0.1),
+                              borderWidth: 0.5,
+                              // borderColor: Colors.amber,
+                              elevation: 10,
+                              child: RepaintBoundary(
+                                child: Image.asset(
+                                  'Assets/icon.png',
+                                  cacheHeight: context.cacheDimH(0.2),
+                                ),
+                              ),
+                            ),
                           ),
                           SizedBox(height: context.screenheight * 0.02),
-                          Text(
+                          const Text(
                             'Welcome back 😎',
                             style: TextStyle(
                               color: Colors.white,
@@ -143,33 +152,35 @@ class _LoginScreenState extends State<LoginScreen> {
                               controller.passwordController.text.trim(),
                             );
                       },
-                      child: GlassContainer.clearGlass(
-                        height: context.screenheight * 0.065,
-                        width: context.screenwidth,
-                        borderRadius: BorderRadius.circular(10),
-                        blur: 5,
-                        color: Colors.white.withValues(alpha: 0.1),
-                        borderWidth: 0.5,
-                        elevation: 10,
-                        child: Center(
-                          child:
-                              controllerwatch.isLoading
-                                  ? SizedBox(
-                                    width: context.screenwidth * 0.06,
-                                    height: context.screenheight * 0.03,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 3,
-                                      color: Colors.white,
+                      child: RepaintBoundary(
+                        child: GlassContainer.clearGlass(
+                          height: context.screenheight * 0.065,
+                          width: context.screenwidth,
+                          borderRadius: BorderRadius.circular(10),
+                          blur: 5,
+                          color: Colors.white.withValues(alpha: 0.1),
+                          borderWidth: 0.5,
+                          elevation: 10,
+                          child: Center(
+                            child:
+                                controllerwatch.isLoading
+                                    ? SizedBox(
+                                      width: context.screenwidth * 0.06,
+                                      height: context.screenheight * 0.03,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 3,
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                    : Text(
+                                      'Log In',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.white,
+                                      ),
                                     ),
-                                  )
-                                  : Text(
-                                    'Log In',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.white,
-                                    ),
-                                  ),
+                          ),
                         ),
                       ),
                     ),

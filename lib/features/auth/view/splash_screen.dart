@@ -31,9 +31,12 @@ class _SplashScreenState extends State<SplashScreen> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Center(
-            child: Lottie.asset(
-              'Assets/loading.json',
-              height: context.screenheight * 0.15,
+            child: RepaintBoundary(
+              child: Lottie.asset(
+                'Assets/loading.json',
+                renderCache: RenderCache.raster,
+                height: context.screenheight * 0.15,
+              ),
             ),
           ),
           Text(
